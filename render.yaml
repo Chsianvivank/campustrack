@@ -1,7 +1,9 @@
+
 services:
   - type: web
     name: campustrack-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt && alembic upgrade head
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -18,7 +20,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://campustrack-app.vercel.app
+        value: https://campustrack-snowy.vercel.app
       - key: SEED_DEMO_DATA
         value: "true"
       - key: GEMINI_MODEL
